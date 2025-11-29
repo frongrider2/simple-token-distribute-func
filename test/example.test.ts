@@ -24,16 +24,11 @@ describe('calculateReward', () => {
 
     const result = calculateReward(events);
 
-    // Both users should exist
-    assert.ok(result['A'] !== undefined);
-    assert.ok(result['B'] !== undefined);
-
-    const total = Object.values(result).reduce((sum, v) => sum + v, 0);
-
-    // Total reward should match constant
-    assert.strictEqual(total, TOTAL_REWARD);
-    // User A was active longer and with higher share, should receive more than B
-    assert.ok(result['A'] > result['B']);
+    // Check specific expected rewards
+    assert.deepEqual(
+      Object.fromEntries(Object.entries(result).map(([k, v]) => [k, +v.toFixed(3)])),
+      { "A": 5006.482, "B": 4993.518 }
+    );
   });
 
   it('returns an empty object when there are no events', () => {
