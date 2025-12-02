@@ -38,7 +38,7 @@ export function calculateReward(events: Event[]): Record<string, number> {
         share_accumulate[event_user] =
           share_accumulate[event_user] + event_share_adjust;
 
-        events.splice(event_index, 1);
+        // events.splice(event_index, 1);
       }
     });
 
@@ -96,9 +96,9 @@ export function calculateReward(events: Event[]): Record<string, number> {
 export function main() {
   // console.log(formatNumber(5006.882000000193, 3));
   const result = calculateReward([
-    ['A', 0, 2],
-    ['B', 2, 1],
     ['A', 10, -1],
+    ['B', 2, 1],
+    ['A', 0, 2],
   ]);
 
   console.log(result);
