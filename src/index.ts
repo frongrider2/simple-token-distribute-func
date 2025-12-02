@@ -46,6 +46,12 @@ export function calculateReward(events: Event[]): Record<string, number> {
 
     const entries = Object.entries(share_accumulate);
     for (const [user, user_current_share] of entries) {
+      if (total_current_share < 0) {
+        throw new Error(
+          `Total current share is less than 0: ${total_current_share}`
+        );
+      }
+
       const reward =
         (user_current_share / total_current_share) * REWARD_AMOUNT_PER_SEC;
 
@@ -95,7 +101,7 @@ export function main() {
     ['A', 10, -1],
   ]);
 
-  console.log({ result });
+  console.log(result);
 }
 
 if (require.main === module) {
