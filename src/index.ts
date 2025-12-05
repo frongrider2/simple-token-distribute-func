@@ -96,9 +96,10 @@ export function calculateReward(events: Event[]): Record<string, number> {
 export function main() {
   // console.log(formatNumber(5006.882000000193, 3));
   const result = calculateReward([
-    ['A', 10, -1],
-    ['B', 2, 1],
     ['A', 0, 2],
+    ['B', 0, 1],
+    ['C', 0, 3],
+    ['A', 10, -1],
   ]);
 
   console.log(result);
